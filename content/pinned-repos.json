@@ -28,10 +28,10 @@
     "pushedAt": "2021-03-23T15:59:01Z"
   },
   {
-    "name": "claude-d3-map-project",
-    "description": "The mapping application built with the help of claude code",
-    "url": "https://github.com/slangberg/claude-d3-map-project",
-    "homepageUrl": null,
+    "name": "pinscape",
+    "description": "A Next.js web application for creating and embedding interactive SVG infographic maps. Upload a background image, place annotated pins on it, and share the result as an embeddable iframe.",
+    "url": "https://github.com/slangberg/pinscape",
+    "homepageUrl": "https://claude-d3-map-project.vercel.app",
     "stars": 0,
     "forks": 0,
     "language": {
@@ -39,7 +39,7 @@
       "color": "#3178c6"
     },
     "topics": [],
-    "pushedAt": "2026-05-26T19:34:53Z"
+    "pushedAt": "2026-11-29T16:38:10Z"
   },
   {
     "name": "pokedex-nextjs",
@@ -54,5 +54,33 @@
     },
     "topics": [],
     "pushedAt": "2026-11-16T02:38:03Z"
+  },
+  {
+    "name": "portfolio",
+    "description": "Personal portfolio, blog and resume site built with Next.js and a colocated shadcn/ui kit (with Storybook).",
+    "url": "https://github.com/slangberg/portfolio",
+    "homepageUrl": "https://portfolio-peach-phi-37.vercel.app",
+    "stars": 0,
+    "forks": 0,
+    "language": {
+      "name": "TypeScript",
+      "color": "#3178c6"
+    },
+    "topics": [],
+    "pushedAt": "2026-11-27T20:50:09Z"
+  },
+  {
+    "name": "xml_2_dart",
+    "description": "A widget to bring a xml based JSX inspired view engine to flutter ",
+    "url": "https://github.com/slangberg/xml_2_dart",
+    "homepageUrl": null,
+    "stars": 0,
+    "forks": 0,
+    "language": {
+      "name": "Dart",
+      "color": "#00B4AB"
+    },
+    "topics": [],
+    "pushedAt": "2024-12-18T03:58:20Z"
   }
 ]

@@ -67,6 +67,10 @@ export const projects: Project[] = [
     href: "https://pinscape.io",
     hrefLabel: "Visit pinscape.io",
     repo: `${gh}/pinscape`,
+    preview: {
+      image: "/projects/pinscape.png",
+      alt: "Screenshot of the Pinscape Editor",
+    },
   },
 
   {

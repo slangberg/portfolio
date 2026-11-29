@@ -62,7 +62,7 @@ export const FeaturedComponents: Story = {
   },
 }
 
-/** Featured with a screenshot preview. */
+/** Featured with a screenshot preview. Click the image to open the lightbox. */
 export const FeaturedImage: Story = {
   args: {
     project: {
@@ -77,6 +77,8 @@ export const FeaturedImage: Story = {
       preview: {
         image: '/projects/pokedex.jpg',
         alt: 'The Pokédex app showing Charizard.',
+        width: 1600,
+        height: 1025,
       },
     },
   },

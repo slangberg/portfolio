@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowRight, ArrowUpRight, Check, GitFork, Star } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, GitFork, Maximize2, Star } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import type { Project } from '@/content/projects'
@@ -15,6 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { Lightbox, LightboxContent, LightboxTrigger } from '@/components/ui/lightbox'
 import { GitHubIcon } from './icons'
 import { Spotlight } from './spotlight'
 
@@ -51,15 +52,21 @@ export function ProjectCard({
   index?: number
 }) {
   const hasStats = !!project.stars || !!project.forks
-  const wide = project.featured && project.preview
 
   return (
     <Spotlight
       className={cn('reveal', className)}
       style={{ '--i': index } as React.CSSProperties}
     >
-      <Card className={cn('gap-0 py-0', wide && 'sm:grid sm:grid-cols-[1fr_1.1fr]')}>
-        <div className="flex flex-col">
+      <Card className="gap-0 py-0">
+        {project.preview &&
+          (project.preview === 'components' ? (
+            <ComponentsPreview />
+          ) : (
+            <ImagePreview {...project.preview} title={project.title} />
+          ))}
+
+        <div className="flex flex-1 flex-col">
           <CardHeader className="gap-2 pt-5">
             <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
               {project.featured ? (
@@ -150,50 +157,75 @@ export function ProjectCard({
             </CardFooter>
           )}
         </div>
-
-        {wide &&
-          (project.preview === 'components' ? (
-            <ComponentsPreview />
-          ) : (
-            project.preview && <ImagePreview {...project.preview} />
-          ))}
       </Card>
     </Spotlight>
   )
 }
 
-/** Screenshot panel for a featured card. */
-function ImagePreview({ image, alt }: { image: string; alt: string }) {
+/** Screenshot banner shown above the text of a card. Click to enlarge it. */
+function ImagePreview({
+  image,
+  alt,
+  width,
+  height,
+  title,
+}: {
+  image: string
+  alt: string
+  width: number
+  height: number
+  title: string
+}) {
   return (
-    <div className="relative hidden min-h-64 overflow-hidden border-l bg-muted/40 sm:block print:hidden">
-      <Image
+    <Lightbox>
+      <div className="relative h-56 overflow-hidden border-b bg-muted/40 sm:h-72 print:hidden">
+        <LightboxTrigger
+          className="group/preview absolute inset-0 block cursor-zoom-in outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+          aria-label={`Enlarge screenshot: ${title}`}
+        >
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="object-cover object-top transition-transform duration-500 group-hover/card:scale-[1.03]"
+          />
+          <span
+            aria-hidden
+            className="absolute right-3 bottom-3 inline-flex size-8 items-center justify-center rounded-full border bg-background/80 text-foreground opacity-100 shadow-sm backdrop-blur transition-opacity sm:opacity-0 sm:group-hover/preview:opacity-100 sm:group-focus-visible/preview:opacity-100"
+          >
+            <Maximize2 className="size-3.5" />
+          </span>
+        </LightboxTrigger>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 ring-1 ring-foreground/5 ring-inset"
+        />
+      </div>
+      <LightboxContent
         src={image}
         alt={alt}
-        fill
-        sizes="(min-width: 1024px) 520px, 50vw"
-        className="object-cover object-center transition-transform duration-500 group-hover/card:scale-[1.03]"
+        width={width}
+        height={height}
+        caption={title}
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 ring-1 ring-foreground/5 ring-inset"
-      />
-    </div>
+    </Lightbox>
   )
 }
 
-/** Decorative specimen sheet of real UI kit components for the featured card. */
+/** Decorative banner of real UI kit components, shown above the text of a card. */
 function ComponentsPreview() {
   return (
     <div
       aria-hidden
       inert
-      className="relative hidden min-h-64 overflow-hidden border-l bg-muted/40 sm:block print:hidden"
+      className="relative h-56 overflow-hidden border-b bg-muted/40 sm:h-72 print:hidden"
     >
       <div className="backdrop-grid absolute inset-0 [mask-image:none]" />
       <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_70%_20%,color-mix(in_oklch,var(--brand)_18%,transparent),transparent_70%)]" />
 
-      <div className="relative flex h-full flex-col justify-center gap-4 p-6">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="relative flex h-full flex-col items-center justify-center gap-4 p-6">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <Button size="sm">Primary</Button>
           <Button size="sm" variant="outline">
             Outline
@@ -219,7 +251,7 @@ function ComponentsPreview() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
           <Badge>Badge</Badge>
           <Badge variant="secondary">Secondary</Badge>
           <Badge variant="outline">

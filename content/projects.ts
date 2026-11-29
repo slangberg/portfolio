@@ -22,10 +22,13 @@ export type Project = {
   /** Show before the pinned GitHub repos, as a wide card. */
   featured?: boolean;
   /**
-   * Visual shown beside a featured card: a specimen sheet of UI kit
-   * components, or a screenshot under /public.
+   * Visual shown above the text of a card: a specimen sheet of UI kit
+   * components, or a screenshot under /public. Screenshots open in a lightbox,
+   * so give their pixel size.
    */
-  preview?: "components" | { image: string; alt: string };
+  preview?:
+    | "components"
+    | { image: string; alt: string; width: number; height: number };
   // Filled in automatically for pinned GitHub repos.
   language?: { name: string; color: string | null };
   stars?: number;
@@ -70,6 +73,8 @@ export const projects: Project[] = [
     preview: {
       image: "/projects/pinscape.png",
       alt: "Screenshot of the Pinscape Editor",
+      width: 2940,
+      height: 1680,
     },
   },
 
@@ -90,6 +95,8 @@ export const projects: Project[] = [
     preview: {
       image: "/projects/pokedex.jpg",
       alt: "The Pokédex app showing Charizard: a red handheld device with a sprite screen, D-pad, data tabs and search.",
+      width: 1600,
+      height: 1025,
     },
   },
   {

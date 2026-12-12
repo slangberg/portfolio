@@ -118,6 +118,9 @@ export function CustomMDX(props: MDXRemoteProps) {
   return (
     <MDXRemote
       {...props}
+      // Posts are files in this repo, so allow {…} values such as <Table data>.
+      // next-mdx-remote still blocks dangerous globals (`blockDangerousJS`).
+      options={{ blockJS: false, ...props.options }}
       components={{ ...components, ...(props.components || {}) }}
     />
   )

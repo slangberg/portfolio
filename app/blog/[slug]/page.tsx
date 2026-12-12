@@ -4,11 +4,12 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 
 import { baseUrl, siteConfig } from '@/content/site'
-import { formatDate, getBlogPost, getBlogPosts } from '@/lib/posts'
+import { getBlogPost, getBlogPosts } from '@/lib/posts'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { CustomMDX } from '@/components/site/mdx'
+import { PostDate } from '@/components/site/post-date'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -91,9 +92,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         )}
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-          <time dateTime={post.metadata.publishedAt} className="font-mono text-xs">
-            {formatDate(post.metadata.publishedAt, true)}
-          </time>
+          <PostDate date={post.metadata.publishedAt} className="font-mono text-xs" />
           {post.metadata.tags?.map((tag) => (
             <Badge key={tag} variant="secondary">
               {tag}

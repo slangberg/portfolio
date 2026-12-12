@@ -85,6 +85,34 @@ npm run build-storybook  # static build into public/storybook
 **`/storybook`** on the deployed site and linked from the footer. The build
 output is gitignored.
 
+## Tests
+
+Tests run on [Vitest](https://vitest.dev) with React Testing Library.
+
+```bash
+npm test               # unit and component tests, once
+npm run test:watch     # re-run on change
+npm run test:coverage  # with a coverage report in coverage/
+npm run test:e2e       # build the site, start it and smoke-test every route
+```
+
+- Tests sit next to the code (`button.test.tsx` beside `button.tsx`).
+  `*.test.tsx` runs in jsdom and `*.test.ts` in Node.
+- `components/stories.test.tsx` renders every Storybook story and checks it with
+  [axe](https://github.com/dequelabs/axe-core), so new stories are covered
+  automatically.
+- `content/content.test.ts` checks hand-edited content, such as screenshot sizes
+  and post frontmatter.
+- Vitest can't render async Server Components inside other components, so the
+  production smoke tests in `test/e2e/` cover those. To test a site that is
+  already running, set `SMOKE_BASE_URL`.
+
+### Pull requests
+
+`.github/workflows/test.yml` runs the typecheck, tests, smoke tests and both
+builds on every pull request into `main`. `main` is protected, so changes go in
+through a pull request rather than a direct push.
+
 ## Develop
 
 ```bash

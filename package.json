@@ -6,6 +6,10 @@
     "build": "npm run build-storybook && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "vitest run --config vitest.e2e.config.mts",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o public/storybook --quiet",
     "sync:pinned": "node scripts/sync-pinned.mjs"
@@ -32,15 +36,25 @@
     "@storybook/addon-docs": "^10.6.8",
     "@storybook/addon-themes": "^10.6.8",
     "@storybook/nextjs-vite": "^10.6.8",
+    "@storybook/react": "^10.6.8",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.16",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.2.0",
     "postcss": "^8.5.0",
     "storybook": "^10.6.8",
     "tailwindcss": "^4.3.5",
     "typescript": "^5",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
   }
 }

@@ -100,7 +100,6 @@ function LightboxContent({
             width={width}
             height={height}
             sizes={`min(calc(100vw - 2rem), ${width}px)`}
-            quality={85}
             loading="eager"
             className="h-auto w-full bg-muted shadow-2xl ring-1 ring-white/10"
           />

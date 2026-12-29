@@ -38,7 +38,7 @@ BotID is in the code (`instrumentation-client.ts` and the route). These two are
 set in the Vercel dashboard:
 
 1. **Rate limit:** project → Firewall → Configure → New Rule. If *Request Path*
-   equals `/api/chat`, then *Rate Limit*: fixed window, 600 seconds, 10 requests,
+   equals `/api/chat`, then *Rate Limit*: fixed window, 600 seconds, 30 requests,
    keyed by IP, action 429. Save, then Review Changes → Publish.
 2. **Budget:** in AI Gateway, set a monthly budget for this project and leave
    auto top-up off.

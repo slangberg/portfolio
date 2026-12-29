@@ -221,7 +221,7 @@ The gateway gives **$5 of credit every 30 days** to teams that haven't paid, rou
 
 | Protection | Setup |
 | --- | --- |
-| Rate limit | Vercel Firewall rule on `POST /api/chat`, e.g. 10 requests per 10 minutes per IP. Hobby allows one rate-limit rule |
+| Rate limit | Vercel Firewall rule on `POST /api/chat`, 30 requests per 10 minutes per IP, so a visitor is not rejected before using their 30 questions. Hobby allows one rate-limit rule |
 | Bots | BotID Basic (free): `npm i botid`, `initBotId` in `instrumentation-client.ts`, `checkBotId()` in the route, on Vercel only |
 | Spend | AI Gateway budget on the project, auto top-up off. A budget can be overshot by the request that crosses it |
 

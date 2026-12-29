@@ -7,6 +7,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { cn } from '@/lib/utils'
 import { baseUrl, siteConfig } from '@/content/site'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { Chat } from '@/components/site/chat/chat'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { ThemeProvider } from '@/components/site/theme-provider'
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {children}
             </main>
             <SiteFooter />
+            <Chat />
           </TooltipProvider>
         </ThemeProvider>
         <Analytics />

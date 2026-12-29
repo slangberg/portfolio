@@ -35,14 +35,15 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['{app,content,lib}/**/*.test.ts'],
+          include: ['{app,content,lib,scripts}/**/*.test.ts'],
         },
       },
     ],
     coverage: {
       provider: 'v8',
-      include: ['{app,components,lib}/**/*.{ts,tsx}'],
-      exclude: ['**/*.{test,stories}.{ts,tsx}'],
+      include: ['{app,components,lib,scripts}/**/*.{ts,tsx}'],
+      // The CLI wires tested modules to the terminal; the evals call real models.
+      exclude: ['**/*.{test,stories}.{ts,tsx}', 'scripts/chat/{cli,eval}.ts'],
       reporter: ['text', 'html'],
       // A floor a little under current coverage, to catch untested additions.
       thresholds: { statements: 90, branches: 85, functions: 90, lines: 90 },

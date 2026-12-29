@@ -83,3 +83,13 @@ describe('feeds, images and redirects', () => {
     expect(response.headers.get('location')).toBe('/storybook/index.html')
   })
 })
+
+describe('chat', () => {
+  // Rejected before any model call, so this needs no API key. A deployed site
+  // answers 403, because BotID turns the test away first.
+  it('rejects a bad request', async () => {
+    const response = await fetch(`${baseUrl}/api/chat`, { method: 'POST', body: '{}' })
+
+    expect([400, 403]).toContain(response.status)
+  })
+})

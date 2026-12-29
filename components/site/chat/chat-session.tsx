@@ -10,10 +10,8 @@ import { DefaultChatTransport } from 'ai'
 import { siteConfig } from '@/content/site'
 import { MAX_HISTORY, MAX_QUESTION_CHARS } from '@/lib/chat/config'
 import { ChatInput } from '@/components/ui/chat-input'
-import { ChatMessage } from '@/components/ui/chat-message'
 import { ChatMessageList } from '@/components/ui/chat-message-list'
 import { ChatPanel } from '@/components/ui/chat-panel'
-import { ChatSuggestions } from '@/components/ui/chat-suggestions'
 import { useSessionCap } from './use-session-cap'
 
 // Used in the title and suggested questions.
@@ -114,6 +112,14 @@ export default function ChatSession({
       }
     >
       <ChatMessageList
+        messages={shown}
+        /* Starter questions, until something has been asked. */
+        suggestions={remaining > 0 ? SUGGESTIONS : []}
+        onSelect={ask}
+        isStreaming={status === 'streaming'}
+        allowedLinks={ALLOWED_LINKS}
+        /* Following a link to a page here closes the panel so the page is visible. */
+        onNavigate={() => onOpenChange(false)}
         /* Shows "Thinking…" until the first words arrive. */
         isWaiting={isBusy && last?.role === 'user'}
         error={
@@ -126,26 +132,7 @@ export default function ChatSession({
         onRetry={() => regenerate()}
         /* Screen readers hear the finished answer once, not every fragment. */
         announcement={status === 'ready' && last?.role === 'assistant' ? last.text : ''}
-      >
-        {/* Starter questions, until something has been asked. */}
-        {shown.length === 0 && remaining > 0 && (
-          <ChatSuggestions suggestions={SUGGESTIONS} onSelect={ask} />
-        )}
-        {shown.map((m) => (
-          <ChatMessage
-            key={m.id}
-            role={m.role}
-            text={m.text}
-            isStreaming={status === 'streaming' && m === last && m.role === 'assistant'}
-            allowedLinks={ALLOWED_LINKS}
-            /*
-              Following a link to a page here closes the panel so the page is
-              visible.
-            */
-            onNavigate={() => onOpenChange(false)}
-          />
-        ))}
-      </ChatMessageList>
+      />
     </ChatPanel>
   )
 }

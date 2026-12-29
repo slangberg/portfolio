@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 
 import { ChatInput } from './chat-input'
-import { ChatMessage } from './chat-message'
 import { ChatMessageList } from './chat-message-list'
 import { ChatPanel } from './chat-panel'
 
@@ -32,10 +31,12 @@ export const Streaming: Story = {
 export const WithMessages: Story = {
   args: {
     children: (
-      <ChatMessageList>
-        <ChatMessage role="user" text="What is Pinscape?" />
-        <ChatMessage role="assistant" text="An app for **interactive maps**." />
-      </ChatMessageList>
+      <ChatMessageList
+        messages={[
+          { id: '1', role: 'user', text: 'What is Pinscape?' },
+          { id: '2', role: 'assistant', text: 'An app for **interactive maps**.' },
+        ]}
+      />
     ),
   },
 }

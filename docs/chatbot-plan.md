@@ -182,10 +182,8 @@ No prompt is airtight, so use layers:
 | `chat-launcher.tsx` | Floating button, hidden in print | Default |
 | `chat-panel.tsx` | Sheet on the right; full width on phones (override the default `sm:max-w-sm`) | Open, with and without messages |
 | `stream-pulse.tsx` | Icon in the top left of the panel header that pulses when the reply grows: a `useEffect` on a `text` prop, using `element.animate`. At most one pulse at a time, none with reduced motion | Idle, simulated stream |
-| `chat-message.tsx` | One question or answer | User, assistant, streaming, error with retry |
-| `chat-message-list.tsx` | Scrolls with new text unless the reader scrolls up (`use-stick-to-bottom`) | Empty, short, long, waiting |
+| `chat-message-list.tsx` | Starter questions, message bubbles and errors; scrolls with new text unless the reader scrolls up (`use-stick-to-bottom`) | Empty, suggestions, short, long, streaming, waiting, failed |
 | `chat-input.tsx` | Enter sends, Shift+Enter adds a line; Stop while streaming | Ready, streaming, few questions left, limit reached |
-| `chat-suggestions.tsx` | Suggested questions for the empty state | Default |
 
 The wiring stays in `components/site/chat/chat.tsx`: it holds `useChat` and the session cap, composes the components above and loads the panel with `next/dynamic`. It is added in `app/layout.tsx` and adds no styled elements of its own.
 

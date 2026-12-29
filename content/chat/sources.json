@@ -1,0 +1,19 @@
+{
+  "repos": {
+    "pinscape": [
+      "README.md",
+      "docs/overview.md",
+      "docs/how-it-works.md",
+      "docs/architecture.md",
+      "docs/data-model.md",
+      "docs/decisions.md",
+      "docs/development.md"
+    ],
+    "pokedex-nextjs": ["README.md"],
+    "portfolio": ["README.md"],
+    "MUI-SVG-Icons": ["README.md"],
+    "d3-map-full-app": ["README.md"],
+    "xml_2_dart": ["README.md"],
+    "typescript-dynamic-module-federation": ["README.md"]
+  }
+}

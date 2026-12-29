@@ -7,7 +7,7 @@ import { SocialLinks } from './social-links'
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-5xl px-4 pb-10 print:hidden">
+    <footer className="mx-auto w-full max-w-5xl px-4 pb-24 xl:pb-10 print:hidden">
       {siteConfig.email && (
         <div className="relative mb-10 overflow-hidden rounded-3xl border bg-card px-6 py-10 sm:px-10">
           <div

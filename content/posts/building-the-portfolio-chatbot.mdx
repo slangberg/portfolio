@@ -1,0 +1,91 @@
+---
+title: 'Building a Chatbot That Only Talks About My Work'
+publishedAt: '2026-12-29'
+summary: 'The architecture and dependencies behind the chat on this site: retrieval over a committed JSON index, DeepSeek through Vercel AI Gateway, and streamed markdown rendered as React.'
+tags: [AI, Next.js, Architecture]
+---
+
+This site now has an **Ask about Sam** button. It answers questions about my experience and projects, streams the answer as it is written, and turns down everything else. No homework help, no recipes, no to-do apps.
+
+I started from a written [implementation plan](https://github.com/slangberg/portfolio/blob/main/docs/chatbot-plan.md) and built it with Claude Code. This post covers what came out of it.
+
+## The requirements
+
+- Answer only from my resume, projects, posts and project documentation.
+- Refuse questions that aren't about me or my work.
+- Stream markdown and render it properly while it arrives.
+- Put every new UI element in the component library, with stories.
+- Cost next to nothing to run, with no database.
+
+## The architecture
+
+It uses retrieval-augmented generation (RAG): find the passages related to a question, then have the model answer from those and not from memory.
+
+```
+Indexing (run by hand)
+  resume, projects, posts, notes, repo docs
+    -> split into chunks
+    -> embed each chunk
+    -> content/chat/index.json (committed)
+
+Answering (every question)
+  chat panel
+    -> POST /api/chat
+    -> bot check and input limits
+    -> embed the question, find the closest chunks
+    -> nothing close enough? send a fixed refusal
+    -> otherwise ask the model, with those chunks in the prompt
+    -> stream the answer back and render it
+```
+
+### The knowledge base
+
+An embedding is a list of numbers that stands for the meaning of a piece of text, so passages about similar things end up with similar numbers.
+
+A script reads the same typed content files the site is built from, adds documentation fetched from an explicit list of my public repos, and splits it all along its headings. Each chunk keeps its trail of headings, so it makes sense on its own.
+
+There is no vector database. The vectors live in a JSON file in the repo, and the server compares the question against every chunk in memory. At this size that is fast enough, and the knowledge base is versioned along with the code. A test fails if I change local content and forget to rebuild the index.
+
+### Staying on topic
+
+There are two layers. If no chunk scores above a threshold, the chat model is never called and a fixed refusal is sent. In trial searches, off-topic questions peaked around 0.13 and on-topic ones started around 0.20, so the line sits at 0.17. The second layer is the prompt, which limits the model to the supplied facts.
+
+Search alone struggles with questions such as "where does Sam work now?", because no single passage answers them. So a short profile of current job, work history, skills and project links goes into every prompt. It also states how long I've used React, worked out from my resume, since a model doesn't know today's date.
+
+### Streaming and rendering
+
+The server streams the model's reply with the AI SDK, and `useChat` appends it in the browser. [Streamdown](https://streamdown.ai) renders markdown that is still half-written.
+
+Model output is treated as untrusted. Raw HTML and images are dropped, and only links on an allowlist are clickable.
+
+## The dependencies
+
+- **[AI SDK](https://ai-sdk.dev)** (`ai` and `@ai-sdk/react`): embeddings, streaming and the chat state hook.
+- **Vercel AI Gateway**: one way in to both models. `deepseek-v4.1-flash` writes the answers and `amazon/titan-embed-text-v2` makes the embeddings.
+- **streamdown**: streamed markdown to React elements.
+- **use-stick-to-bottom**: keeps the newest text in view unless you scroll up.
+- **zod**: validates everything the browser sends.
+- **botid**: Vercel's invisible bot check.
+- **tsx**: runs the indexing scripts.
+
+The panel itself is the shadcn/ui `Sheet` the site already had, plus new components you can try in the [UI kit](/storybook).
+
+## Keeping it cheap and safe
+
+A public endpoint that calls a paid model needs limits:
+
+- A bot check on the chat route.
+- A rate limit per IP address, as a Vercel Firewall rule.
+- A spending budget on the AI Gateway.
+- A cap on the length of questions, history and answers.
+- 30 questions a day per browser, with the count shown above the input.
+
+That last one lives in `localStorage`, so anyone can reset it. I considered tracking sessions in Redis and decided it was more machinery, and more cost, than a portfolio needs. The server-side limits are the real protection.
+
+## Testing it
+
+Unit and component tests cover the chunking, retrieval, validation and UI without calling a model. A separate script asks the real models a set of questions: ones it should answer, ones it should say it doesn't know, and attempts to talk it out of its rules. It costs a little, so I run it by hand.
+
+## Try it
+
+Open **Ask about Sam** in the corner and ask how it was built. This post is part of what it knows. The [source](https://github.com/slangberg/portfolio) is public, and `lib/chat/handler.ts` is the best place to start reading.
